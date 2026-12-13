@@ -12,6 +12,11 @@ DEFAULT_CREATOR_URL = (
     if os.environ.get("VERCEL")
     else "http://127.0.0.1:5000/api/public/catalog"
 )
+DEFAULT_CREATOR_PORTAL = (
+    "https://treadora-creator.vercel.app"
+    if os.environ.get("VERCEL")
+    else "http://127.0.0.1:5000"
+)
 
 
 def load_products():
@@ -31,12 +36,15 @@ def load_products():
 
 @app.get("/")
 def home():
-    return render_template("index.html")
+    creator_url = os.environ.get("CREATOR_APP_URL", DEFAULT_CREATOR_PORTAL).strip()
+    return render_template("index.html", creator_url=creator_url)
 
 
 @app.get("/api/products")
 def products():
-    return jsonify(load_products())
+    resp = jsonify(load_products())
+    resp.headers["Cache-Control"] = "no-store, max-age=0"
+    return resp
 
 
 @app.get("/health")
