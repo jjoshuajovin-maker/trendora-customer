@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Trendora helps you discover, compare and research useful products.">
+<title>Trendora — Discover. Compare. Choose.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-icon">T</span><span>TRENDORA<small>DISCOVER BETTER</small></span></a>
+  <nav><a href="#discover">Discover</a><a href="#categories">Categories</a><a href="#about">About</a></nav>
+  <button class="saved-btn" id="savedToggle">♡ Saved <span id="savedCount">0</span></button>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><span></span> SMARTER PRODUCT DISCOVERY</p>
+    <h1>Find your next<br><em>favourite thing.</em></h1>
+    <p class="hero-text">Explore useful finds, compare the details and make a choice that works for you.</p>
+    <a class="hero-cta" href="#discover">Explore products <b>↗</b></a>
+    <div class="hero-note"><span>✦</span> Curated ideas. Clear information. Your choice.</div>
+  </div>
+  <div class="hero-art">
+    <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+    <div class="hero-product product-a"><span>✧</span><small>TECH FINDS</small><b>01</b></div>
+    <div class="hero-product product-b"><span>⌂</span><small>DAILY ESSENTIALS</small><b>02</b></div>
+    <div class="hero-product product-c"><span>▤</span><small>STUDY PICKS</small><b>03</b></div>
+    <div class="hero-center">T<span>R</span></div>
+  </div>
+</section>
+<section class="trust-strip"><div><b>01</b><span>Discover<br><small>Interesting finds</small></span></div><div><b>02</b><span>Compare<br><small>Useful details</small></span></div><div><b>03</b><span>Choose<br><small>At your own pace</small></span></div></section>
+<section class="section" id="discover">
+  <div class="section-heading"><div><p class="eyebrow">THE DISCOVERY EDIT</p><h2>Trending <em>finds.</em></h2><p class="sub">A starter collection of products worth researching.</p></div><div class="result-count" id="resultCount">Loading products…</div></div>
+  <div class="toolbar">
+    <label class="search"><span>⌕</span><input id="searchInput" placeholder="Search products…" aria-label="Search products"></label>
+    <div class="filters" id="categoryFilters">
+      <button class="filter active" data-category="All">All</button><button class="filter" data-category="Tech & Gadgets">Tech</button><button class="filter" data-category="Student Essentials">Student</button><button class="filter" data-category="Home & Living">Home</button><button class="filter" data-category="Lifestyle">Lifestyle</button>
+    </div>
+    <select id="sortSelect" aria-label="Sort products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Rating</option></select>
+  </div>
+  <div class="product-grid" id="productGrid"><div class="loading">Preparing your discovery list…</div></div>
+  <div class="compare-bar hidden" id="compareBar"><div><b id="compareCount">0 products selected</b><small>Select up to 3 products to compare.</small></div><button id="compareBtn" class="dark-btn">Compare now ↗</button><button id="clearCompare" class="clear-btn">Clear</button></div>
+</section>
+<section class="category-section" id="categories"><div><p class="eyebrow">BROWSE YOUR WAY</p><h2>Explore by <em>interest.</em></h2></div><div class="category-cards">
+<a href="#discover" data-jump="Tech & Gadgets" class="category-card tech"><span>✧</span><b>Tech & Gadgets</b><small>Tools for everyday life</small><i>↗</i></a>
+<a href="#discover" data-jump="Student Essentials" class="category-card student"><span>▤</span><b>Student Essentials</b><small>Study smarter, stay ready</small><i>↗</i></a>
+<a href="#discover" data-jump="Home & Living" class="category-card home"><span>⌂</span><b>Home & Living</b><small>Small upgrades, big comfort</small><i>↗</i></a>
+</div></section>
+<section class="about-section" id="about"><div class="about-mark">T.</div><div><p class="eyebrow">ABOUT TRENDORA</p><h2>Discover. Compare. <em>Choose.</em></h2><p>Trendora is a product-discovery concept designed to make researching everyday products simpler. We aim to share clear information so you can make your own decisions.</p><p class="disclosure"><b>Transparency note:</b> This is an early demo storefront. Product names, prices, ratings and savings shown here are illustrative sample data, not live offers or verified reviews. There are currently no affiliate links or purchases on this website.</p></div></section>
+</main>
+<footer><a class="brand footer-brand" href="#"><span class="brand-icon">T</span><span>TRENDORA<small>DISCOVER BETTER</small></span></a><span>© 2026 Trendora · Demo storefront</span><div><a href="#about">About</a><a href="#about">Disclosure</a></div></footer>
+<div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></section></div>
+<div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>
